@@ -1,0 +1,79 @@
+services:
+  # Serviço 1: Aplicação Spring Boot
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    working_dir: /app
+    depends_on:
+      db:
+        condition: service_healthy
+      flyway:
+        condition: service_completed_successfully
+    env_file: ".env"
+    volumes:
+      - ./src:/app/src
+      - ~/.m2:/root/.m2
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  # Serviço 2: Banco de dados PostgreSQL
+  db:
+    image: postgres:17
+    restart: always
+    env_file: ".env"
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+  # Serviço 3: Flyway (Migrações de banco de dados)
+  flyway:
+    image: flyway/flyway:11.1.0
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./migrations:/flyway/sql
+    command: >
+      -url=jdbc:postgresql://db:5432/$POSTGRES_DB
+      -user=$POSTGRES_USER
+      -password=$POSTGRES_PASSWORD
+      migrate
+    env_file: ".env"
+    networks:
+      - app-network
+
+  # Serviço 4: pgAdmin (Interface gráfica)
+  pgadmin:
+    image: dpage/pgadmin4:9.8.0
+    restart: always
+    env_file: ".env"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "7777:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - app-network
+
+# Volumes persistentes (dados não são perdidos ao parar containers)
+volumes:
+  db_data:
+  pgadmin_data:
+
+# Rede para comunicação entre containers
+networks:
+  app-network:
+    driver: bridge

@@ -1,0 +1,219 @@
+{
+	"info": {
+		"_postman_id": "7e4af1f3-ee9e-46ed-b963-91b1e3bb66b5",
+		"name": "Lab 2 - Products",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48902995",
+		"_collection_link": "https://esdras-mvezi-3783581.postman.co/workspace/Esdras-Mvezi's-Workspace~ecc7a157-4655-4100-84dc-545f162910d3/collection/48902995-7e4af1f3-ee9e-46ed-b963-91b1e3bb66b5?action=share&source=collection_link&creator=48902995"
+	},
+	"item": [
+		{
+			"name": "Create Product",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"iPhone 15 Pro\",\r\n  \"description\": \"256GB, Titanium Blue\",\r\n  \"sku\": \"APL-IP15P-256-BLU\",\r\n  \"price\": 1299.99,\r\n  \"stock\": 50,\r\n  \"currency\": \"EUR\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/products",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Products",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/products",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Product by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/products/d6a58ce0-497c-40f2-b506-d171c0192ce8",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"products",
+						"d6a58ce0-497c-40f2-b506-d171c0192ce8"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Product",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"iPhone 15 Pro Max\",\r\n  \"description\": \"512GB, Titanium Black\",\r\n  \"sku\": \"APL-IP15P-512-BLK\",\r\n  \"price\": 1499.99,\r\n  \"stock\": 30,\r\n  \"currency\": \"EUR\" \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/products/d6a58ce0-497c-40f2-b506-d171c0192ce8",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"products",
+						"d6a58ce0-497c-40f2-b506-d171c0192ce8"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Product",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/products/d6a58ce0-497c-40f2-b506-d171c0192ce8",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"products",
+						"d6a58ce0-497c-40f2-b506-d171c0192ce8"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Product - Invalid Price",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"iPhone 15\",\r\n  \"description\": \"128GB, Black\",\r\n  \"sku\": \"APL-IP15-128-BLK\",\r\n  \"price\": -999.90,\r\n  \"stock\": 12,\r\n  \"currency\": \"EUR\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/products",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Product - Duplicate SKU",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"iPhone 15 Pro\",\r\n  \"description\": \"256GB, Titanium Blue\",\r\n  \"sku\": \"APL-IP15P-256-BLU\",\r\n  \"price\": 1299.99,\r\n  \"stock\": 50,\r\n  \"currency\": \"EUR\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/products",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Product - Not Found",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/products/00000000-0000-0000-0000-000000000000",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"products",
+						"00000000-0000-0000-0000-000000000000"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
