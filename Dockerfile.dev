@@ -1,14 +1,7 @@
-# Imagem base: Maven 3.9.9 com Java 24
 FROM maven:3.9.9-eclipse-temurin-24 AS build
-
-# Diretório de trabalho dentro do container
 WORKDIR /app
 
-# Copiar pom.xml primeiro (para cache de dependências)
 COPY pom.xml .
-
-# Baixar dependências (fica em cache se pom.xml não mudar)
 RUN mvn dependency:go-offline -B
 
-# Comando para executar quando container iniciar
 CMD ["mvn", "spring-boot:run"]
